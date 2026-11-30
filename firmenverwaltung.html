@@ -1646,8 +1646,8 @@
 <script type="module">
     import {createSubscriptionTermPanel} from "./assets/company-subscription-term.js";
     import {createMachineGroupVisibility} from "./assets/company-machine-groups.js";
-    import {setupCreationTariffs, selectedCreationTariff, updateSubscriptionUI,
-      resetSubscriptionUI} from "./assets/company-subscription.js";
+    import {creationPrices} from "./assets/company-creation-prices.js";
+    import {updateSubscriptionUI, resetSubscriptionUI} from "./assets/company-subscription.js";
   import {app, auth} from "./assets/website-auth.js";
     import {
       onAuthStateChanged,
@@ -2153,6 +2153,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     let pendingCompanyCreation = null;
+    const creation = creationPrices("de", httpsCallable(functions, "getCompanyTariffs"), () => auth.currentUser?.uid);
     const creationSummary = document.getElementById("creationReviewSummary");
     const originalBillingTitle = document.getElementById("billingReviewTitle").textContent;
     const originalBillingExplanation = document.getElementById("billingReviewExplanation").textContent;
@@ -2665,6 +2666,7 @@
       resetCreationReview();
       subscriptionTerm.reset();
       displayedEndMarker = undefined;
+      creation.reset();
       resetSubscriptionUI();
       managementPanel.classList.add("hidden");
     }
@@ -2689,7 +2691,7 @@
       loadingPanel.classList.add("hidden");
       loginPanel.classList.add("hidden");
       noCompanyPanel.classList.remove("hidden");
-      setupCreationTariffs();
+      creation.setup();
       companyPanel.classList.add("hidden");
     }
 
@@ -4519,7 +4521,7 @@ deleteCompanyButton.addEventListener(
           return;
         }
 
-        const tariff = await selectedCreationTariff();
+        const tariff = await creation.selected();
         if (!ownerUid || auth.currentUser?.uid !== ownerUid || currentCompanyId) return;
         pendingCompanyCreation = {name, firstName, lastName, ownerUid, ...tariff};
         fillBillingForm(billingReviewForm, {
@@ -4531,8 +4533,7 @@ deleteCompanyButton.addEventListener(
         document.getElementById("billingReviewTitle").textContent = "Firma erstellen – Rechnungsdaten";
         document.getElementById("billingReviewExplanation").textContent = tariff.notice;
         saveBillingReviewButton.textContent = tariff.paidEnrollmentEnabled ? "Kostenpflichtiges Jahresabo bestätigen" : "Firma erstellen";
-        creationSummary.textContent = (tariff.paidEnrollmentEnabled ? "Einführungspreis / Jahresabo: " : "Einführungspreis (aktuell kostenlos): ") +
-          `${tariff.seatLimit} × CHF ${tariff.monthlyRate} × 12 = CHF ${(tariff.annualCents / 100).toFixed(2)}`;
+        creationSummary.textContent = creation.describe(tariff);
         creationSummary.classList.remove("hidden");
         cancelCreationReview.classList.remove("hidden");
         setBillingReviewError("");
