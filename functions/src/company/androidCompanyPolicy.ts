@@ -87,12 +87,21 @@ export async function androidCompanyPolicy(uid: string, expected: unknown) {
     const end = Math.min(data.billingValidUntil.toMillis(),
       cancellation == null ? Infinity :
         cancellation instanceof Timestamp ? cancellation.toMillis() : 0);
-    if (now <= end) return reply("paid", Math.min(2 * MINUTE, end - now + 1));
+    if (now <= end) {
+      return {
+        ...reply("paid", Math.min(2 * MINUTE, end - now + 1)),
+        serverNowMs: now,
+        offlineUntilMs: Math.min(end, now + 48 * 60 * MINUTE),
+      };
+    }
   }
   const flag = await readSwitch();
   if (flag.required === null) {
     throw new HttpsError("unavailable", "Company policy unavailable.");
   }
-  return reply(flag.required ? "subscription_required" : "company_free",
-    2 * MINUTE);
+  if (flag.required) return reply("subscription_required", 2 * MINUTE);
+  return {
+    ...reply("company_free", 2 * MINUTE), serverNowMs: now,
+    offlineUntilMs: now + 48 * 60 * MINUTE,
+  };
 }
