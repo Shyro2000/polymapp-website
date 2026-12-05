@@ -6,7 +6,7 @@
       location.replace("https://polymapp.ch" + location.pathname + location.search + location.hash);
     }
   </script>
-  <meta name="description" content="PolymApp - Tout pour l'usinage CNC. Plus de 400 matériaux, codes G/M pour Fanuc, Siemens & Heidenhain, tolérances ISO & filetages et bien plus dans une seule application.">
+  <meta name="description" content="PolymApp pour les professionnels CNC et les entreprises : gestion d’entreprise, base de données des machines, plans de maintenance, codes G/M, tolérances ISO et plus de 400 matériaux.">
 
     <link rel="canonical" href="https://polymapp.ch/index-fr.html">
   <link rel="alternate" hreflang="de" href="https://polymapp.ch/">
@@ -24,7 +24,7 @@
 <link rel="icon" sizes="512x512" href="android-chrome-512x512.png">
 
   <meta charset="UTF-8">
-<title>PolymApp - L'app de référence tout-en-un pour experts CNC</title>
+<title>PolymApp – Boîte à outils CNC et gestion d’entreprise</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body { 
@@ -305,7 +305,53 @@ li {
       font-weight: bold;
     }
 
-  </style>
+  
+/* Smooth navigation between sections; respect reduced-motion preferences. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Company management and release (Android 1.11.0.0 / iOS 1.11.0) */
+.company-section {
+  margin: 36px 0 44px;
+  padding: clamp(18px, 4vw, 32px);
+  background: #f8f8f8;
+  border: 1px solid #e6e6e6;
+  border-left: 5px solid #B80000;
+  border-radius: 12px;
+  scroll-margin-top: 20px;
+}
+.company-section h2 { margin: 8px 0 12px; font-size: 1.65em; }
+.release-label { color: #B00000; font-size: .85em; font-weight: bold; letter-spacing: .04em; }
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.company-card { background: white; border: 1px solid #e5e5e5; border-radius: 9px; padding: 18px; }
+.company-card h3 { color: #B00000; font-size: 1.1em; margin: 0 0 8px; }
+.company-card p { margin: 0; }
+.company-start { border-top: 1px solid #ddd; padding-top: 8px; }
+.company-start ol { padding-left: 24px; }
+.company-start li { margin: 6px 0; }
+.company-note { background: white; border-radius: 8px; padding: 14px 16px; border: 1px solid #e5e5e5; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.hero-actions a, .download-button {
+  display: inline-block; padding: 10px 15px; border: 2px solid #B80000;
+  border-radius: 8px; color: #B80000; text-decoration: none; font-weight: bold;
+  box-sizing: border-box; text-align: center;
+}
+.hero-actions .primary-action, .download-button { background: #B80000; color: white; }
+.hero-actions a:hover, .download-button:hover { background: #900000; border-color: #900000; color: white; }
+.hero-actions a:focus-visible, .download-button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+#download { scroll-margin-top: 20px; }
+@media (max-width: 600px) {
+  .company-grid { grid-template-columns: 1fr; }
+  .hero-actions a { flex: 1 1 100%; }
+}
+</style>
   <link rel="stylesheet" href="assets/account-menu.css">
 </head>
 <body>
@@ -330,11 +376,12 @@ li {
 
   <div class="hero">
     <div class="hero-text">
-      <h1>PolymApp : L'application ultime pour les professionnels CNC</h1>
-      <p>
-        Tolérances ISO, filetages, matériaux et calculs - 
-        tout dans une seule application. Rapide. Hors ligne. Pratique. Développée par un polymécanicien pour des experts comme vous.
-      </p>
+      <h1>PolymApp : la boîte à outils numérique pour votre production CNC</h1>
+      <p>Tolérances ISO, filetages, matériaux et calculs directement à la machine, ainsi que la gestion partagée des machines, des codes G/M et des plans de maintenance pour votre équipe. Développée par un polymécanicien à partir de son expérience terrain.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#company-management">Découvrir la gestion d’entreprise</a>
+        <a href="#download">Télécharger l’application</a>
+      </div>
     </div>
 
    <div class="hero-image slideshow">
@@ -369,35 +416,54 @@ li {
 
     </div>
 
-<section style="text-align:center; margin:35px 0;">
-  <a href="https://www.bestofindustry.de/effiziente_fertigung#a12"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="PolymApp au Best of Industry Award 2026">
 
-    <img src="images/boi_award_2026_en.png"
-         alt="PolymApp au Best of Industry Award 2026"
-         style="
-           display:block;
-           width:1000px;
-           max-width:90%;
-           height:auto;
-           margin:auto;
-         ">
-  </a>
-</section>
-
+  <section class="company-section" id="company-management" aria-labelledby="company-title">
+    <div class="release-label">NOUVEAU : Android 1.11.0.0 · iOS 1.11.0</div>
+    <h2 id="company-title">PolymApp pour les entreprises – mieux travailler ensemble</h2>
+    <p>La gestion d’entreprise est désormais accessible à tous les utilisateurs. Réunissez vos collaborateurs et gérez ensemble les données des machines, les codes G/M et les plans de maintenance au même endroit. Votre équipe dispose ainsi d’une base de données commune.</p>
+    <p>La gestion d’entreprise est particulièrement utile lorsque plusieurs collaborateurs d’un même établissement souhaitent consulter ou gérer des données communes, par exemple les plans de maintenance de leurs machines.</p>
+    <div class="company-grid">
+      <article class="company-card">
+        <h3>Gestion d’entreprise et rôles</h3>
+        <p>Créez votre entreprise sur polymapp.ch et invitez vos collaborateurs. Lors de chaque invitation, attribuez un rôle : propriétaire (une seule personne par entreprise, celle qui a créé le profil d’entreprise dans PolymApp), administrateur, éditeur ou lecteur. Les droits précis sont décrits dans l’espace de gestion d’entreprise.</p>
+      </article>
+      <article class="company-card">
+        <h3>Base de données et groupes de machines</h3>
+        <p>Organisez vos machines en groupes, par exemple « Fraisage », « Tournage » ou « Atelier de formation ». Le propriétaire et les administrateurs définissent sur le site quels groupes chaque membre peut consulter. Chaque machine offre un accès rapide à ses codes G/M et à son plan de maintenance.</p>
+      </article>
+      <article class="company-card">
+        <h3>Plans de maintenance et export PDF</h3>
+        <p>Un plan de maintenance comprenant des tâches de base est généré automatiquement pour chaque machine et peut être personnalisé. Tous les collaborateurs peuvent valider les tâches effectuées. Les maintenances terminées peuvent être exportées sous forme de récapitulatif PDF. Les mêmes groupes de machines sont disponibles ici.</p>
+      </article>
+      <article class="company-card">
+        <h3>Codes G/M associés aux machines</h3>
+        <p>Attribuez les listes de codes G et M appropriées aux machines existantes et accédez-y directement depuis chaque machine. Les codes G/M sont organisés selon les mêmes groupes de machines, afin de retrouver plus rapidement les commandes adaptées.</p>
+      </article>
+    </div>
+    <div class="company-start">
+      <h3>Comment créer votre profil d’entreprise</h3>
+      <p><strong>Vous n’avez pas besoin d’être le véritable propriétaire de l’entreprise.</strong> Un collaborateur ou un chef d’équipe peut également créer un profil d’entreprise dans PolymApp pour l’entreprise dans laquelle il travaille. Il obtient automatiquement le rôle de propriétaire dans PolymApp et peut nommer des collègues de confiance comme administrateurs afin de partager les responsabilités de gestion. Ce rôle concerne uniquement le profil d’entreprise dans PolymApp.</p>
+      <ol>
+        <li>Créez un compte personnel via le menu de compte de ce site ou connectez-vous à votre compte existant.</li>
+        <li>Après la connexion, ouvrez la gestion d’entreprise et créez votre entreprise.</li>
+        <li>Invitez vos collaborateurs et attribuez les rôles appropriés. En tant que propriétaire ou administrateur, définissez les groupes de machines visibles par les membres.</li>
+      </ol>
+      <p>La gestion d’entreprise s’effectue principalement sur ce site. Les invitations peuvent également être envoyées directement depuis l’application.</p>
+      <p class="company-note"><strong>Commencez gratuitement et sans engagement</strong><br>
+        La création d’une entreprise est entièrement gratuite et sans engagement. Il est déjà possible de choisir un tarif annuel, mais aucune facture n’est émise actuellement.</p>
+    </div>
+  </section>
 
   <section>
     <h2>Qu'est-ce que PolymApp ?</h2>
     <p>
       <strong>PolymApp est l'application tout-en-un pour les spécialistes CNC - développée à partir de l'expérience terrain d'un polymécanicien qualifié.</strong><br>
-      Dans la production moderne, le temps est le facteur décisif. PolymApp a été créée pour combler le fossé numérique entre le manuel technique classique et la machine CNC à haute efficacité. Elle regroupe toutes les références techniques et calculateurs essentiels en une seule application : tolérances ISO, dimensions de filetage, gorges de dégagement, données sur les matériaux, états de surface et bien plus encore - toujours à portée de main, même sans connexion Internet, directement dans l'atelier.
+      Dans la production moderne, le temps est le facteur décisif. PolymApp a été créée pour combler le fossé numérique entre le manuel technique classique et la machine CNC à haute efficacité. Elle regroupe toutes les références techniques et calculateurs essentiels en une seule application : tolérances ISO, dimensions de filetage, gorges de dégagement, données sur les matériaux, états de surface et bien plus encore - toujours à portée de main, même sans connexion Internet, directement dans l'atelier. En plus de ses outils de référence technique, PolymApp propose des fonctions partagées pour les entreprises de production et leurs équipes.
     </p>
   </section>
 
   <section>
-  <h2>Top 5 des raisons de choisir PolymApp</h2>
+  <h2>Top 6 des raisons de choisir PolymApp</h2>
 
   <div class="reasons">
     <p>
@@ -478,7 +544,7 @@ li {
     <p>
       <strong>4. Priorité au mode hors ligne dans l'atelier :</strong>
       La réception mobile est souvent limitée dans les halls de production.
-      Toutes les fonctions principales de PolymApp sont donc disponibles
+      Les outils de référence technique et de calcul de PolymApp sont donc disponibles
       hors ligne, directement à la machine.
     </p>
 
@@ -487,6 +553,10 @@ li {
       PolymApp n'est pas un projet informatique théorique, mais un outil
       pratique, intuitif et rapide, développé pour les besoins quotidiens
       des polymécaniciens et des spécialistes CNC.
+    </p>
+  <p>
+      <strong>6. Travailler ensemble en entreprise :</strong>
+      La gestion d’entreprise permet de partager les informations des machines, les codes G/M et les plans de maintenance avec des droits d’accès clairement définis.
     </p>
   </div>
 </section>
@@ -517,6 +587,9 @@ li {
       <strong>Mises à jour continues</strong> -
       PolymApp évolue avec vos besoins. De nouvelles normes et fonctions
       sont ajoutées régulièrement.
+    </li>
+    <li>
+      <strong>Collaboration en équipe</strong> - Les données machines partagées et les droits d’accès clairement définis facilitent l’organisation du travail en équipe.
     </li>
   </ul>
 </section>
@@ -584,7 +657,7 @@ li {
 
         <li>
           <strong>Plans de maintenance :</strong>
-          Créez des plans de maintenance personnalisés pour vos machines. Adaptez les tâches de maintenance, marquez les travaux effectués et gardez une vue d’ensemble grâce à l’historique de maintenance. Avec les comptes d’entreprise, les plans de maintenance peuvent être consultés en commun.
+          Plans de maintenance générés automatiquement et personnalisables pour chaque machine, historique et export PDF des maintenances terminées.
         </li>
       </ul>
     </div>
@@ -622,12 +695,12 @@ li {
 
         <li>
           <strong>Codes G/M :</strong>
-          Listes de commandes pour Fanuc, Heidenhain et Siemens.
+          Listes de commandes pour Fanuc, Heidenhain et Siemens, associées aux machines pour un accès rapide.
         </li>
 
         <li>
           <strong>Base de données des machines :</strong>
-          Gérez vos machines de manière structurée avec leurs données détaillées et des listes d’outils personnalisées.
+          Données détaillées des machines, listes d’outils personnalisées, groupes de machines et accès rapide aux codes G/M et aux plans de maintenance.
         </li>
       </ul>
     </div>
@@ -640,6 +713,12 @@ li {
 
   <section>
     <h2>Questions fréquemment posées (FAQ)</h2>
+
+    <p><strong>Faut-il créer une entreprise pour utiliser PolymApp ?</strong><br>
+    Non. PolymApp reste utilisable comme boîte à outils numérique personnelle. La gestion d’entreprise est une possibilité supplémentaire pour travailler en équipe. Elle est particulièrement utile lorsque plusieurs personnes d’une même entreprise souhaitent consulter des données communes sur les machines, des codes G/M ou des plans de maintenance et les gérer selon leurs droits d’accès. Un collaborateur ou un chef d’équipe peut également créer un profil d’entreprise et partager les responsabilités de gestion avec les administrateurs de son choix.</p>
+
+    <p><strong>Comment les droits d’accès sont-ils gérés ?</strong><br>
+    Par les rôles et la visibilité des groupes de machines. Les droits précis de chaque rôle sont expliqués dans la gestion d’entreprise après la connexion.</p>
 
     <p><strong>Quels types de filetages sont pris en charge ?</strong><br>
     L'application couvre une gamme extrêmement large et fournit toutes les dimensions pertinentes pour :<br>
@@ -660,7 +739,9 @@ li {
     Les concepteurs, les préparateurs (AVOR), les bricoleurs ambitieux et les makers bénéficient également de données professionnelles pour réaliser leurs projets avec une précision industrielle.</p>
   </section>
 
-  <h2 class="center-title">Téléchargez maintenant et travaillez plus efficacement</h2>
+  <section>
+  <h2 class="center-title" id="download">Téléchargez maintenant et travaillez plus efficacement</h2>
+  <p style="text-align:center;"><a class="download-button" href="link/index-fr.html">Télécharger l’application</a></p>
 
 <div style="display: flex; justify-content: center; margin-bottom: 50px;">
   <div style="text-align: center;">
@@ -676,6 +757,7 @@ li {
   </div>
 </div>
 
+</section>
 </div>
 
 <footer>

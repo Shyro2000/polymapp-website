@@ -6,7 +6,7 @@
       location.replace("https://polymapp.ch" + location.pathname + location.search + location.hash);
     }
   </script>
-<meta name="description" content="PolymApp - Everything for CNC machining. Over 400 materials, G/M codes for Fanuc, Siemens & Heidenhain, ISO & thread tolerances and much more in one single app.">
+<meta name="description" content="PolymApp for CNC professionals and manufacturing teams: company management, machine database, maintenance plans, G/M codes, ISO tolerances and over 400 materials.">
 
 <link rel="canonical" href="https://polymapp.ch/index-en.html">
 
@@ -25,7 +25,7 @@
 <link rel="icon" sizes="512x512" href="android-chrome-512x512.png">
 
   <meta charset="UTF-8">
-<title>PolymApp - The All-in-One Reference App for CNC Specialists</title>
+<title>PolymApp – CNC Toolbox and Company Management</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body { 
@@ -306,7 +306,53 @@ li {
       font-weight: bold;
     }
 
-  </style>
+  
+/* Smooth navigation between sections; respect reduced-motion preferences. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Company management and release (Android 1.11.0.0 / iOS 1.11.0) */
+.company-section {
+  margin: 36px 0 44px;
+  padding: clamp(18px, 4vw, 32px);
+  background: #f8f8f8;
+  border: 1px solid #e6e6e6;
+  border-left: 5px solid #B80000;
+  border-radius: 12px;
+  scroll-margin-top: 20px;
+}
+.company-section h2 { margin: 8px 0 12px; font-size: 1.65em; }
+.release-label { color: #B00000; font-size: .85em; font-weight: bold; letter-spacing: .04em; }
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.company-card { background: white; border: 1px solid #e5e5e5; border-radius: 9px; padding: 18px; }
+.company-card h3 { color: #B00000; font-size: 1.1em; margin: 0 0 8px; }
+.company-card p { margin: 0; }
+.company-start { border-top: 1px solid #ddd; padding-top: 8px; }
+.company-start ol { padding-left: 24px; }
+.company-start li { margin: 6px 0; }
+.company-note { background: white; border-radius: 8px; padding: 14px 16px; border: 1px solid #e5e5e5; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.hero-actions a, .download-button {
+  display: inline-block; padding: 10px 15px; border: 2px solid #B80000;
+  border-radius: 8px; color: #B80000; text-decoration: none; font-weight: bold;
+  box-sizing: border-box; text-align: center;
+}
+.hero-actions .primary-action, .download-button { background: #B80000; color: white; }
+.hero-actions a:hover, .download-button:hover { background: #900000; border-color: #900000; color: white; }
+.hero-actions a:focus-visible, .download-button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+#download { scroll-margin-top: 20px; }
+@media (max-width: 600px) {
+  .company-grid { grid-template-columns: 1fr; }
+  .hero-actions a { flex: 1 1 100%; }
+}
+</style>
   <link rel="stylesheet" href="assets/account-menu.css">
 </head>
 <body>
@@ -331,11 +377,12 @@ li {
 
   <div class="hero">
     <div class="hero-text">
-      <h1>PolymApp: The Ultimate App for CNC Professionals</h1>
-      <p>
-        ISO tolerances, threads, materials, and calculations - 
-        everything in one app. Fast. Offline. Practical. Developed by a polymechanic for experts like you.
-      </p>
+      <h1>PolymApp: The digital toolbox for CNC manufacturing</h1>
+      <p>ISO tolerances, threads, materials and calculations right at the machine – plus shared machine data, G/M codes and maintenance plans for your team. Built from hands-on experience by a polymechanic.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#company-management">Explore company management</a>
+        <a href="#download">Download the app</a>
+      </div>
     </div>
 
     <div class="hero-image slideshow">
@@ -369,34 +416,55 @@ li {
 
     </div>
 
-<section style="text-align:center; margin:35px 0;">
-  <a href="https://www.bestofindustry.de/effiziente_fertigung#a12"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="PolymApp at the Best of Industry Award 2026">
 
-    <img src="images/boi_award_2026_en.png"
-         alt="PolymApp at the Best of Industry Award 2026"
-         style="
-           display:block;
-           width:1000px;
-           max-width:90%;
-           height:auto;
-           margin:auto;
-         ">
-  </a>
-</section>
     
+  <section class="company-section" id="company-management" aria-labelledby="company-title">
+    <div class="release-label">NEW: Android 1.11.0.0 · iOS 1.11.0</div>
+    <h2 id="company-title">PolymApp for companies – work better together</h2>
+    <p>Company management is now open to all users. Connect your employees and manage machine data, G/M codes and maintenance plans together in one place, giving your team a shared source of information.</p>
+    <p>Company management is particularly useful for businesses where several employees need to access or manage shared data, such as maintenance plans for their machines.</p>
+    <div class="company-grid">
+      <article class="company-card">
+        <h3>Company management &amp; roles</h3>
+        <p>Create your company on polymapp.ch and invite employees. Assign a role when inviting a member: owner (one person per company, the creator of the company profile in PolymApp), administrator, editor or viewer. The exact permissions are explained in the company management area.</p>
+      </article>
+      <article class="company-card">
+        <h3>Machine database &amp; groups</h3>
+        <p>Organize machines into groups such as milling, turning or training workshop. The owner and administrators define on the website which groups each member can see. Every machine provides quick access to its G/M codes and maintenance plan.</p>
+      </article>
+      <article class="company-card">
+        <h3>Maintenance plans &amp; PDF export</h3>
+        <p>A maintenance plan with basic maintenance tasks is automatically created for each machine and can be customized. All employees can mark maintenance tasks as completed. Completed maintenance can be exported as a PDF overview. The same machine groups are available here.</p>
+      </article>
+      <article class="company-card">
+        <h3>Machine-specific G/M codes</h3>
+        <p>Assign the appropriate G- and M-code lists to existing machines and access them directly from each machine. G/M codes are organized using the same machine groups, helping your team find the right commands faster.</p>
+      </article>
+    </div>
+    <div class="company-start">
+      <h3>Get your company started</h3>
+      <p><strong>You do not have to be the actual business owner.</strong> An employee or team leader can also create a company profile in PolymApp for their existing workplace. They automatically receive the owner role within PolymApp and can appoint trusted colleagues as administrators to share management responsibilities. This role applies only to the company profile in PolymApp.</p>
+      <ol>
+        <li>Create a personal account using the account menu on this website, or sign in to your existing account.</li>
+        <li>After signing in, open company management and create your company.</li>
+        <li>Invite employees and assign the appropriate roles. As owner or administrator, define which machine groups members can see.</li>
+      </ol>
+      <p>Company management mainly takes place on this website. Invitations can also be sent directly from the app.</p>
+      <p class="company-note"><strong>Get started free of charge, with no obligation</strong><br>
+        Creating a company is completely free and non-binding. An annual plan can already be selected, but no invoice is currently issued.</p>
+    </div>
+  </section>
+
   <section>
     <h2>What is PolymApp?</h2>
     <p>
       <strong>PolymApp is the all-in-one app for CNC specialists - developed from hands-on experience by a professional polymechanic.</strong><br>
-      In modern manufacturing, time is the decisive factor. PolymApp was created to bridge the digital gap between the classic reference book and the high-efficiency CNC machine. It combines all essential technical references and calculators into a single application: ISO tolerances, thread dimensions, undercuts, material data, surface specifications, and much more - always at your fingertips, even without an internet connection directly on the shop floor.
+      In modern manufacturing, time is the decisive factor. PolymApp was created to bridge the digital gap between the classic reference book and the high-efficiency CNC machine. It combines all essential technical references and calculators into a single application: ISO tolerances, thread dimensions, undercuts, material data, surface specifications, and much more - always at your fingertips, even without an internet connection directly on the shop floor. Alongside its technical reference tools, PolymApp also provides shared features for manufacturing companies and teams.
     </p>
   </section>
 
   <section>
-  <h2>Top 5 Reasons to Choose PolymApp</h2>
+  <h2>Top 6 Reasons to Choose PolymApp</h2>
 
   <div class="reasons">
     <p>
@@ -475,7 +543,7 @@ li {
     <p>
       <strong>4. Offline-First for the Workshop:</strong>
       Mobile reception is often limited in production halls.
-      Therefore, all core PolymApp functions are available offline,
+      Therefore, PolymApp’s technical reference and calculation tools are available offline,
       directly where they are needed at the machine.
     </p>
 
@@ -484,6 +552,10 @@ li {
       PolymApp is not a theoretical IT project. It is a practical,
       intuitive and fast tool developed specifically for the daily
       requirements of polymechanics and CNC specialists.
+    </p>
+  <p>
+      <strong>6. Work together as a team:</strong>
+      Company management lets employees share machine information, G/M codes and maintenance plans with clearly defined access permissions.
     </p>
   </div>
 </section>
@@ -514,6 +586,9 @@ li {
       <strong>Continuous Updates</strong> -
       PolymApp grows with your requirements. New standards and functions
       are added regularly.
+    </li>
+    <li>
+      <strong>Team collaboration</strong> - Shared machine data and clear access permissions make it easier to organize work across the team.
     </li>
   </ul>
 </section>
@@ -582,7 +657,7 @@ li {
 
         <li>
           <strong>Maintenance Plans:</strong>
-          Create individual maintenance plans for your machines. Customize maintenance tasks, mark completed work and keep track of activities with the maintenance history. With company accounts, maintenance plans can be viewed jointly.
+          Automatically created, customizable maintenance plans for each machine, maintenance history and PDF export of completed maintenance.
         </li>
       </ul>
     </div>
@@ -619,12 +694,12 @@ li {
 
         <li>
           <strong>G/M Codes:</strong>
-          Command lists for Fanuc, Heidenhain and Siemens.
+          Command lists for Fanuc, Heidenhain and Siemens, with machine assignments and quick access.
         </li>
 
         <li>
           <strong>Machine Database:</strong>
-          Organize your machines with detailed machine data and individual tool lists.
+          Detailed machine data, individual tool lists, machine groups and quick access to G/M codes and maintenance plans.
         </li>
       </ul>
     </div>
@@ -637,6 +712,12 @@ li {
 
   <section>
     <h2>Frequently Asked Questions (FAQ)</h2>
+
+    <p><strong>Do I need a company to use PolymApp?</strong><br>
+    No. You can still use PolymApp as a personal digital toolbox. Company management is an additional option for working together. It is particularly useful when several people in the same business want to access shared machine data, G/M codes or maintenance plans and manage them according to their permissions. An employee or team leader can also create a company profile and share management responsibilities with selected administrators.</p>
+
+    <p><strong>How are access permissions managed?</strong><br>
+    Through roles and machine group visibility. The exact role permissions are explained in company management after signing in.</p>
 
     <p><strong>Which thread types are supported?</strong><br>
     The app covers an extremely wide range and provides all relevant dimensions for:<br>
@@ -658,7 +739,9 @@ li {
   </p>
   </section>
 
-  <h2 class="center-title">Download Now and Work More Efficiently</h2>
+  <section>
+  <h2 class="center-title" id="download">Download Now and Work More Efficiently</h2>
+  <p style="text-align:center;"><a class="download-button" href="link/index-en.html">Download the app</a></p>
 
 <div style="display: flex; justify-content: center; margin-bottom: 50px;">
   <div style="text-align: center;">
@@ -674,6 +757,7 @@ li {
   </div>
 </div>
 
+</section>
 </div>
 
 <footer>
